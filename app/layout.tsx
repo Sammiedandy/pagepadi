@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'PagePadi — a little more together',
-  description: 'Find your next favorite book, build a reading habit, and share the good bits with your book buddies on PagePadi.',
+  title: 'PagePadi — Build a reading habit together',
+  description: 'Find your reading Padi, set a gentle daily goal, and keep your book community in sync with PagePadi.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -26,6 +26,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  userScalable: true,
   colorScheme: 'light',
   themeColor: '#f7f6f2',
 }
@@ -36,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="light">
+    <html lang="en" className="light" data-scroll-behavior="smooth">
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

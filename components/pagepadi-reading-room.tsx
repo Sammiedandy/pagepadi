@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Headphones, Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -18,27 +18,35 @@ export function ReadingRoom() {
   const [elapsed, setElapsed] = useState(0)
   const [isRunning, setIsRunning] = useState(false)
   const [finished, setFinished] = useState(false)
+  const startedAtRef = useRef<number | null>(null)
+  const elapsedRef = useRef(0)
+  elapsedRef.current = elapsed
   const currentTime = mode === 'pomodoro' ? Math.max(POMODORO_SECONDS - elapsed, 0) : elapsed
   const progress = mode === 'pomodoro' ? (elapsed / POMODORO_SECONDS) * 100 : (elapsed % POMODORO_SECONDS / POMODORO_SECONDS) * 100
 
   useEffect(() => {
     if (!isRunning) return
+    startedAtRef.current = Date.now() - elapsedRef.current * 1000
     const interval = window.setInterval(() => {
-      setElapsed((seconds) => {
-        if (mode === 'pomodoro' && seconds >= POMODORO_SECONDS - 1) {
-          window.setTimeout(() => {
-            setIsRunning(false)
-            setFinished(true)
-          }, 0)
-          return POMODORO_SECONDS
-        }
-        return seconds + 1
-      })
-    }, 1000)
+      const startedAt = startedAtRef.current
+      if (startedAt === null) return
+      const nextElapsed = Math.floor((Date.now() - startedAt) / 1000)
+      if (mode === 'pomodoro' && nextElapsed >= POMODORO_SECONDS) {
+        elapsedRef.current = POMODORO_SECONDS
+        setElapsed(POMODORO_SECONDS)
+        setIsRunning(false)
+        setFinished(true)
+        return
+      }
+      elapsedRef.current = nextElapsed
+      setElapsed(nextElapsed)
+    }, 250)
     return () => window.clearInterval(interval)
   }, [isRunning, mode])
 
   function changeMode(nextMode: TimerMode) {
+    startedAtRef.current = null
+    elapsedRef.current = 0
     setMode(nextMode)
     setElapsed(0)
     setIsRunning(false)
@@ -46,13 +54,29 @@ export function ReadingRoom() {
   }
 
   function resetTimer() {
+    startedAtRef.current = null
+    elapsedRef.current = 0
     setElapsed(0)
     setIsRunning(false)
     setFinished(false)
   }
 
+  function toggleTimer() {
+    if (isRunning) {
+      const startedAt = startedAtRef.current
+      const nextElapsed = startedAt === null ? elapsedRef.current : Math.floor((Date.now() - startedAt) / 1000)
+      startedAtRef.current = null
+      elapsedRef.current = nextElapsed
+      setElapsed(nextElapsed)
+      setIsRunning(false)
+      return
+    }
+    startedAtRef.current = Date.now() - elapsedRef.current * 1000
+    setIsRunning(true)
+  }
+
   return (
-    <section className="reading-room" id="bookshelf" aria-labelledby="reading-room-title">
+    <section className="reading-room" id="reading-room" aria-labelledby="reading-room-title">
       <div className="room-glow room-glow-one" aria-hidden="true" />
       <div className="room-glow room-glow-two" aria-hidden="true" />
       <div className="room-topline">
@@ -74,7 +98,7 @@ export function ReadingRoom() {
             <div className="timer-center"><span className="timer-caption">{finished ? 'SESSION COMPLETE' : mode === 'pomodoro' ? 'TIME TO UNWIND' : 'YOU’RE IN THE ZONE'}</span><strong>{formatTime(currentTime)}</strong><span className="timer-status">{isRunning ? 'Focus mode is on' : finished ? 'Beautifully done.' : 'Your next chapter awaits'}</span></div>
           </div>
           <div className="timer-actions">
-            <Button className={`start-session-button ${isRunning ? 'is-paused' : ''}`} onClick={() => setIsRunning((running) => !running)}>
+            <Button className={`start-session-button ${isRunning ? 'is-paused' : ''}`} onClick={toggleTimer}>
               {isRunning ? <Pause data-icon="inline-start" /> : <Play data-icon="inline-start" />}
               {isRunning ? 'Pause session' : finished ? 'Start another' : 'Start session'}
             </Button>

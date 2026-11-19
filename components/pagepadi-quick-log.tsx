@@ -4,8 +4,14 @@ import { useState, type FormEvent } from 'react'
 import { BookOpen, Check, LockKeyhole, Sparkles, UnlockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
+export type LoggedSession = {
+  pages: number
+  minutes: number
+  takeaway: string
+}
+
 type QuickLogCardProps = {
-  onLogSession: (pages: number) => void
+  onLogSession: (session: LoggedSession) => void
 }
 
 export function QuickLogCard({ onLogSession }: QuickLogCardProps) {
@@ -15,20 +21,27 @@ export function QuickLogCard({ onLogSession }: QuickLogCardProps) {
   const [takeaway, setTakeaway] = useState('')
   const [isPublic, setIsPublic] = useState(true)
   const [notice, setNotice] = useState('')
+  const [savedTakeaway, setSavedTakeaway] = useState('')
 
   function submitLog(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const start = Number(startPage)
     const end = Number(endPage)
-    const pages = end - start + 1
-    if (!Number.isInteger(start) || !Number.isInteger(end) || pages <= 0) {
-      setNotice('Add a valid page range to log your reading.')
+    const duration = Number(minutes)
+    const pages = end - start
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || pages <= 0) {
+      setNotice('Add an ending page after your starting page.')
       return
     }
-    onLogSession(pages)
-    setNotice(`${pages} pages logged. Your reading streak keeps going!`)
-    setStartPage(String(end + 1))
-    setEndPage(String(end + 1))
+    if (!Number.isInteger(duration) || duration < 1 || duration > 240) {
+      setNotice('Add a session length between 1 and 240 minutes.')
+      return
+    }
+    onLogSession({ pages, minutes: duration, takeaway: takeaway.trim() })
+    setSavedTakeaway(takeaway.trim())
+    setNotice(`${pages} pages logged in ${duration} minutes. Your reading streak keeps going!`)
+    setStartPage(String(end))
+    setEndPage(String(end + 15))
     setTakeaway('')
   }
 
@@ -59,7 +72,8 @@ export function QuickLogCard({ onLogSession }: QuickLogCardProps) {
           </button>
           <Button className="log-submit-button" type="submit"><Check data-icon="inline-start" />Log session</Button>
         </div>
-        <p className={`log-notice ${notice && notice.includes('valid') ? 'is-error' : ''}`} aria-live="polite">{notice || <span><Sparkles aria-hidden="true" /> Your buddy crew is cheering you on.</span>}</p>
+        <p className={`log-notice ${notice && (notice.includes('Add an') || notice.includes('session length')) ? 'is-error' : ''}`} aria-live="polite">{notice || <span><Sparkles aria-hidden="true" /> Your buddy crew is cheering you on.</span>}</p>
+        {savedTakeaway ? <div className="saved-session-note"><span>YOUR LAST REFLECTION</span><p>“{savedTakeaway}”</p></div> : null}
       </form>
     </section>
   )

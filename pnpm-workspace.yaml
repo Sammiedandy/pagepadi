@@ -3,3 +3,9 @@ pmOnFail: ignore
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
+
+allowBuilds:
+  esbuild: false
+
+# Flat node_modules: works on Windows accounts that cannot create symlinks.
+nodeLinker: hoisted

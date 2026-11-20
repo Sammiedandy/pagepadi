@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PagePadi logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 32px; font-family: Inter, system-ui, sans-serif; background: #f7f6f2; color: #24252d; }
+  .row { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .tile { padding: 28px 32px; border-radius: 20px; background: #fff; display: flex; align-items: center; gap: 14px; }
+  .tile.dark { background: #24252d; }
+  .word { font-weight: 800; font-size: 44px; letter-spacing: -1.6px; }
+  .dark .word { color: #f7f6f2; }
+  .word span { color: #ed7967; }
+  img { display: block; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="pp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3937c"/>
+      <stop offset="1" stop-color="#e9636a"/>
+    </linearGradient>
+  </defs><symbol id="pp" viewBox="0 0 120 120">
+  
+  <rect width="120" height="120" rx="30" fill="url(#pp-bg)"/>
+  <!-- two readers (heads) leaning in, their bodies forming one open book -->
+  <circle cx="41" cy="33" r="8.5" fill="#fff"/>
+  <circle cx="79" cy="33" r="8.5" fill="#fff" fill-opacity=".9"/>
+  <path d="M57.5 52 C48 45.5 36 44 24 47 L24 88 C36 85 48 86.5 57.5 93 Z" fill="#fff"/>
+  <path d="M62.5 52 C72 45.5 84 44 96 47 L96 88 C84 85 72 86.5 62.5 93 Z" fill="#fff" fill-opacity=".9"/>
+  <!-- bookmark ribbon -->
+  <path d="M80 46 L80 62 L84.5 58.5 L89 62 L89 45.4 Z" fill="#f3b75b"/>
+</symbol></svg>
+  <div class="row">
+    <div class="tile"><svg width="160" height="160"><use href="#pp"/></svg></div>
+    <div class="tile"><svg width="64" height="64"><use href="#pp"/></svg><svg width="32" height="32"><use href="#pp"/></svg><svg width="16" height="16"><use href="#pp"/></svg></div>
+  </div>
+  <div class="row">
+    <div class="tile"><svg width="56" height="56"><use href="#pp"/></svg><span class="word">PagePadi<span>.</span></span></div>
+    <div class="tile dark"><svg width="56" height="56"><use href="#pp"/></svg><span class="word">PagePadi<span>.</span></span></div>
+  </div>
+</body></html>

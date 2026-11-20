@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // PGlite (the local embedded database) loads WASM files at runtime, so keep it out of the bundle.
+  serverExternalPackages: ['@electric-sql/pglite'],
   images: {
     unoptimized: true,
   },

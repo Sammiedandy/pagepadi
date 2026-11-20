@@ -1,11 +1,16 @@
-import type { Metadata } from 'next'
-import { PagePadiDashboard } from '@/components/pagepadi-dashboard'
+import { redirect } from 'next/navigation'
+import { HomeView } from '@/components/home-view'
+import { requireReader } from '@/lib/server/page'
+import { homeData } from '@/lib/server/services/dashboard'
 
-export const metadata: Metadata = {
-  title: 'Your PagePadi dashboard',
-  description: 'Track your reading habit, check in with your Padi, and meet your book community.',
-}
+type HomePageProps = { searchParams: Promise<{ invite?: string | string[] }> }
 
-export default function DashboardPage() {
-  return <PagePadiDashboard />
+export default async function DashboardHomePage({ searchParams }: HomePageProps) {
+  const params = await searchParams
+  const invite = (Array.isArray(params.invite) ? params.invite[0] : params.invite)?.slice(0, 32)
+  // Invite links land in the community section with the code filled in.
+  if (invite) redirect(`/dashboard/community?invite=${encodeURIComponent(invite)}`)
+
+  const { db, user } = await requireReader()
+  return <HomeView data={await homeData(db, user)} />
 }

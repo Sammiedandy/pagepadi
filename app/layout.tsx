@@ -1,6 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Figtree, Fraunces } from 'next/font/google'
 import './globals.css'
+import './polish.css'
+
+// Fraunces: a soft, bookish serif for headings, numbers and book titles.
+const display = Fraunces({ subsets: ['latin'], axes: ['opsz', 'SOFT'], variable: '--font-display', display: 'swap' })
+// Figtree: a warm, friendly sans for everything else.
+const body = Figtree({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'PagePadi — Build a reading habit together',
@@ -39,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="light" data-scroll-behavior="smooth">
+    <html lang="en" className={`light ${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

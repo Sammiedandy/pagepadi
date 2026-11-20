@@ -17,7 +17,8 @@ async function main() {
   const ifConfigured = process.argv.includes('--if-configured')
   if (task !== 'migrate') throw new Error('Usage: tsx scripts/db.ts migrate [--if-configured]')
 
-  const url = process.env.DATABASE_URL
+  // Schema changes go over a direct connection when one is available (Neon provides both).
+  const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL
   if (!url) {
     if (ifConfigured) {
       console.log('DATABASE_URL is not set; skipping migrations.')

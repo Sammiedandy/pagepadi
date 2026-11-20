@@ -1,0 +1,7 @@
+# Never upload local data, secrets or tool settings when deploying with the Vercel CLI.
+.data
+.env*
+!.env.example
+.claude
+.next
+node_modules

@@ -2,6 +2,7 @@ import 'server-only'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { nextCookies } from 'better-auth/next-js'
+import { sql } from 'drizzle-orm'
 import { headers } from 'next/headers'
 import { cache } from 'react'
 import { getDb, getDbUnsafe, schema } from './db'
@@ -29,6 +30,18 @@ function createAuth() {
       provider: 'pg',
       schema: { user: schema.user, session: schema.session, account: schema.account, verification: schema.verification },
     }),
+    user: {
+      deleteUser: {
+        enabled: true,
+        // The reader's books, sessions, memberships and replies are removed by the database
+        // (cascading foreign keys). Communities left with nobody in them go too.
+        afterDelete: async () => {
+          await getDbUnsafe().execute(
+            sql`delete from community c where not exists (select 1 from community_member m where m.community_id = c.id)`,
+          )
+        },
+      },
+    },
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 8,

@@ -452,6 +452,21 @@ a.manage-community-button { color: #fff; }
 .search-page-field button { height: 40px; padding: 0 16px; border: 0; border-radius: 11px; color: #fff; background: linear-gradient(180deg, #f3907c, var(--pp-coral) 55%, var(--pp-coral-deep)); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .search-empty p { max-width: 420px; }
 
+/* ------------------------------ Delete account ------------------------------ */
+
+.profile-account-row { flex-wrap: wrap; gap: 8px; }
+.delete-account-button { display: inline-flex; align-items: center; gap: 6px; color: #b0575a; }
+.delete-account-button svg { width: 13px; height: 13px; }
+.delete-account-form { display: flex; flex: 1 1 100%; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #f1cfcb; border-radius: 16px; background: #fff8f7; animation: pp-rise .3s var(--pp-ease-out) both; }
+.delete-account-form p { margin: 0; color: #6f5a5c; font-size: 13px; line-height: 1.5; }
+.delete-account-form strong { color: #a2403f; }
+.delete-account-form > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.delete-account-form input { min-width: 200px; flex: 1; height: 38px; padding: 0 11px; border: 1px solid #ecd5d1; border-radius: 10px; outline: 0; background: #fff; font: inherit; font-size: 14px; }
+.delete-account-form input:focus { border-color: #d57d76; box-shadow: 0 0 0 3px rgb(201 90 85 / 14%); }
+.delete-account-confirm { height: 38px; padding: 0 14px; border: 0; border-radius: 10px; color: #fff; background: #c95a55; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.delete-account-confirm:disabled { opacity: .5; cursor: default; }
+.delete-account-error { color: #b0453f !important; }
+
 /* ----------------------------- Page responsiveness ----------------------------- */
 
 @media (max-width: 1180px) {

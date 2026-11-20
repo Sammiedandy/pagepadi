@@ -20,6 +20,7 @@ import {
   UsersRound,
 } from 'lucide-react'
 import { signOut } from '@/components/app-shell'
+import { DeleteAccount } from '@/components/delete-account'
 import { READING_INTERESTS } from '@/lib/constants'
 import { useRefresh } from '@/components/use-refresh'
 import { api, errorMessage } from '@/lib/api-client'
@@ -639,6 +640,7 @@ export function ProfileView({ data }: { data: ProfilePageData }) {
         <Link href="/dashboard/community">View communities<ArrowUpRight aria-hidden="true" /></Link>
       </section>
       <div className="profile-account-row">
+        <DeleteAccount />
         <button className="leave-community-button" type="button" onClick={signOut}><LogOut aria-hidden="true" />Sign out</button>
       </div>
       <p className="view-live-notice" aria-live="polite">{notice || 'Your name, bio and current book are visible to your reading circle.'}</p>
